@@ -1,0 +1,17 @@
+[project]
+name = "haps-designer"
+version = "0.1.0"
+description = "HAPS (high-altitude solar pseudo-satellite) design and analysis desktop software"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib", "PySide6", "neuralfoil"]
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis"]
+[project.gui-scripts]
+haps-designer = "haps.gui.main:main"
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["haps*"]
+[tool.setuptools.package-data]
+haps = ["data/*.json"]
